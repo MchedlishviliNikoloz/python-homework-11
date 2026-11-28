@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Q და F ობიექტები</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            background: #f5f5f4;
+            color: #222;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+
+        .container { max-width: 760px; margin: 0 auto; }
+
+        h1 { margin: 0 0 24px; font-size: 26px; }
+
+        h2 {
+            margin: 40px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #222;
+            font-size: 20px;
+        }
+
+        .card {
+            margin-bottom: 16px;
+            padding: 16px;
+            background: #fff;
+            border: 1px solid #e2e2e0;
+            border-radius: 8px;
+        }
+
+        .card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+        th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; }
+
+        th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #777;
+        }
+
+        .num { text-align: right; }
+
+        .empty { text-align: center; color: #999; }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #222;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .btn:hover { background: #444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q და F expressions</h1>
+
+        <div class="card">
+            <h3>ყველა პროდუქტი</h3>
+            {% include "_table.html" with products=all_products %}
+        </div>
+
+        <h2>Q expressions</h2>
+
+        <div class="card">
+            <h3>1. ფასი &gt; 50 ან რაოდენობა &lt; 10</h3>
+            {% include "_table.html" with products=price_or_quantity %}
+        </div>
+
+        <div class="card">
+            <h3>2. სახელი შეიცავს "phone" და ფასი 100-500</h3>
+            {% include "_table.html" with products=phone_and_range %}
+        </div>
+
+        <div class="card">
+            <h3>3. NOT: ფასი &lt; 200 არ სრულდება</h3>
+            {% include "_table.html" with products=not_price_lt_200 %}
+        </div>
+
+        <h2>F expressions</h2>
+
+        <div class="card">
+            <h3>1. ყველა ფასს +10₾</h3>
+            <a class="btn" href="{% url 'increase_price' %}">ფასების გაზრდა +10₾</a>
+        </div>
+
+        <div class="card">
+            <h3>2. ფასი &gt; რაოდენობა</h3>
+            {% include "_table.html" with products=price_gt_quantity %}
+        </div>
+
+        <div class="card">
+            <h3>3. ყველა quantity +1</h3>
+            <a class="btn" href="{% url 'increase_quantity' %}">რაოდენობის გაზრდა +1</a>
+        </div>
+    </div>
+</body>
+</html>
